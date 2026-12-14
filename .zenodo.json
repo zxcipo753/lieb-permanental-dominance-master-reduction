@@ -4,7 +4,7 @@
   "publication_type": "preprint",
   "publication_date": "2026-12-15",
   "publisher": "Zenodo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "access_right": "open",
   "license": "mit",
   "language": "eng",
@@ -20,7 +20,7 @@
       "affiliations": []
     }
   ],
-  "description": "Lieb's permanental dominance conjecture for all finite permutation groups and all irreducible characters is equivalent to the equal-block restriction of Marcus's block-permanent conjecture, per([per(A_ij)]) <= per(A), for complex Hermitian positive semidefinite matrices with blocks of order two, three or four and at least eight blocks in each direction. The reduction uses a fifth-norm bound for even and odd permutation sums on five letters with a scalar maximum off the diagonal, an alternating quartic comparison for both nontrivial characters of the quotient by the Klein four group, an unsigned comparison for the stabilizer of a partition into two pairs, and a large-frame packet comparison closing all nonscalar transpose pairs in degrees thirteen through nineteen. These packet inequalities hold uniformly for every packet count and every rank. The proof also includes Chollet's square inequality, determinant modulus dominance for all block sizes at least two, and an analysis of correlated actions on multiple orbits. A character twist preserves the phases in the final passage to a permutation image of smaller degree.",
+  "description": "<p>For complex Hermitian positive semidefinite matrices, Lieb's permanental dominance conjecture for arbitrary permutation groups is equivalent, under the stated classification, catalogue and analytic premises, to the inequality part of Marcus's block-permanent conjecture with at least eight equal blocks of order two, three or four. The outer permanent retains the phases of the inner permanents. This family (P3) remains open in general.</p><p>The December 13 deposit <a href=\"https://doi.org/10.5281/zenodo.25149975\">Transitive reduction, subdirect permanental dominance, and the local-degree boundary</a> (Theorem 1.2 and Corollaries 1.7 and 7.8) already reached P3 plus signed coset tests P4b in local degrees three and four with additional inputs. Its Proposition 7.7 already treated the 885 nonscalar transpose pairs. The December 13 deposit <a href=\"https://doi.org/10.5281/zenodo.25153053\">Imprimitive permanental dominance in small block degrees</a> gives all-order determinant modulus dominance from order two and the order-five power mean L(3/2) in Theorem 4. Two-point interpolation yields the bare fifth-norm comparison. Theorems 5.7 and 5.8 there give restricted quartic bounds.</p><p>Here Theorem 1.1 eliminates every remaining P4b test by combining a joint reflection bound with descent for linked actions. Theorem 1.2 allows the larger of the permanent and determinant moduli off the diagonal together with an explicit diagonal allowance. Theorems 1.3 and 1.4 treat both alternating characters and the eight unsigned pairing terms for all packet counts and ranks, removing the slope, rank and neighborhood restrictions.</p><p>The revision identifies the exact premises of the induction, separates the earlier comparisons from these strengthenings, and gives the scaled rounding proof for nested cuts. It derives the matching and conditional tail estimates for large frames including degenerate centers, with scalar enclosures collected in the appendices.</p>",
   "keywords": [
     "Lieb's permanental dominance conjecture",
     "permanental dominance",
@@ -53,6 +53,16 @@
     },
     {
       "identifier": "10.5281/zenodo.25112483",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25149975",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25153053",
       "relation": "references",
       "scheme": "doi"
     }

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the accompanying mathematical manuscript using the preferred citation below."
 title: "Reducing Lieb's permanental dominance conjecture to signed block permanents of orders two, three and four"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-15
 repository-code: "https://github.com/zxcipo753/lieb-permanental-dominance-master-reduction"
 authors:

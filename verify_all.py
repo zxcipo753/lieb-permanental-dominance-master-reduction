@@ -57,24 +57,20 @@ def syntax_audit(source=None):
     return tuple(counts)
 
 
-def expect_error(action, *args):
+def expect_error(reason, action, *args):
     try:
         action(*args)
-    except RuntimeError:
+    except RuntimeError as err:
+        label = err.args[0] if err.args else None
+        if isinstance(label, tuple):
+            label = label[0]
+        require(label == reason, "unexpected rejection", reason, err.args)
         return
-    raise RuntimeError("negative control did not reject")
+    raise RuntimeError("negative control did not reject", reason)
 
 
 def verify_master_assembly():
     need = require
-    def reject(fun, *args):
-        try:
-            fun(*args)
-        except RuntimeError:
-            return
-        raise RuntimeError("negative control passed unexpectedly")
-
-
     U = 10**18
     ERR = 10000
 
@@ -699,16 +695,16 @@ def verify_master_assembly():
             return min(t, ((I+c)*ln(t*a,I*I)+I*I)//c+b*a//I)
 
 
-        def gain(n,k,u,v):
-         d=k+2
-         x=u-I
-         z=rootup((n-1)*(v-I))
-         y=min(I,v-I)//d+1
-         l= min(z,3*y+up(2*z,n+2))
-         rebate=n*(d-1)**2*x*3*I//(2*d*(n+1)*(3*I+2*l))
-         a=max(0,I*I//(I+z)-up(I,n))//d
-         rep=n*(k+1)*a*a*48//(100*I)
-         return rebate+rep
+        def gain_parts(n,k,u,v):
+            d=k+2
+            x=u-I
+            z=rootup((n-1)*(v-I))
+            y=min(I,v-I)//d+1
+            l=min(z,3*y+up(2*z,n+2))
+            rebate=n*(d-1)**2*x*3*I//(2*d*(n+1)*(3*I+2*l))
+            a=max(0,I*I//(I+z)-up(I,n))//d
+            rep=n*(k+1)*a*a*48//(100*I)
+            return rebate,rep
 
 
         @lru_cache(None)
@@ -734,7 +730,7 @@ def verify_master_assembly():
                             continue
                         cand=common+n*(k*ln(t)-t+tangent(t,z)-up(z*v))+(k-1)*lp
                         if t==(k+2)*I:
-                            cand += gain(n,k,u,v)
+                            cand += sum(gain_parts(n,k,u,v))
                         a=max(a,cand)
                 best=min(best,a)
                 u=v
@@ -832,7 +828,7 @@ def verify_master_assembly():
 
 
         def below_exp(t):
-            if t<=-18*I:
+            if t<=-18*I:  # Zero is a safe lower bound for the exponential.
                 return 0
             u=I+(t>>18)
             for _ in range(18):
@@ -926,6 +922,57 @@ def verify_master_assembly():
                 return split(l,m)+split(m,h)
             leaves=split(0,top*I)
             return leaves
+        def bridge_checks():
+            # Appendix E. The entries stand for coefficients of
+            # tr(C_i C_j), tr(D_i C_j), tr(D_j C_i), omitting (1-ell).
+            initial=(2,0,0)
+            upgrades=((-2,2,0),(-2,0,2))
+            mean=tuple(initial[i]+Q(sum(a[i] for a in upgrades),2)
+                       for i in range(3))
+            need(mean==(0,1,1), "mean matching activity")
+            # Finite orientation regressions. Independence for arbitrary
+            # matchings is the uniform-order argument in the text.
+            for r in range(1,4):
+                counts=[0]*(1<<r)
+                for order in permutations(range(2*r)):
+                    mask=sum(1<<i for i in range(r)
+                             if order.index(2*i)<order.index(2*i+1))
+                    counts[mask]+=1
+                need(all(c*(1<<r)==factorial(2*r) for c in counts),
+                     "disjoint orientations",r)
+            need(4*(Q(1,2)-Q(1,3))==Q(2,3), "one-root integral")
+            need(price(0,0,0,0)==I and below_exp(-18*I)==0,
+                 "empty row and exponential cutoff")
+            for n in range(13,20):
+                # Compare monomials after clearing the rising factorial.
+                # Each coefficient from the simplex rule is r! by the
+                # multinomial formula. Expand the power sums separately.
+                for r,terms in ((2,((1,(1,1)),(1,(2,)))),
+                                (3,((1,(1,1,1)),(3,(1,2)),(2,(3,))))):
+                    coeff={}
+                    for weight,powers in terms:
+                        for idx in product(range(n),repeat=len(powers)):
+                            key=tuple(sorted(i for i,k in zip(idx,powers)
+                                             for _ in range(k)))
+                            coeff[key]=coeff.get(key,0)+weight
+                    need(len(coeff)==comb(n+r-1,r) and
+                         all(c==factorial(r) for c in coeff.values()),
+                         "simplex moment numerator",n,r)
+                for k in range(2,N+1):
+                    need(gain_parts(n,k,I,I)[0]==0 and
+                         gain_parts(n,k,n*I,n*I)[1]==0,
+                         "orthonormal and collinear endpoints",n,k)
+            # S=dI, L=n. The sphere tail is (1-z/n)^(n-1) up to z=n.
+            # The positive eigenvalue disappears at and above that point.
+            for n in range(13,20):
+                for d in (4,N+2):
+                    for z in (0,1,n-1,n,n+1):
+                        s=Q(z,d*n)
+                        a=1-s*d
+                        tail=Q(a,a+s*d)**(n-1) if a>0 else Q(0)
+                        need(tail==max(0,1-Q(z,n))**(n-1)
+                             and tail<=Q(n,n+z*(n-1)), "spherical tail")
+        bridge_checks()
         # Exact Bernstein check of radial gain -(a-a^2/2+a^3/3)+(1+1/(a(1+a)))(a^2-a^4/2) >= (12/25)a^2 on [0,1/4].
         poly=[Q(1,50),Q(14,75),Q(-5,6),Q(-1,2)]
         bpoly=[poly[j]*Q(1,4)**j for j in range(4)]
@@ -934,7 +981,7 @@ def verify_master_assembly():
         # Euler constant check e^(1+gamma) < 97/20 via H_64 - log(129/2).
         need(I+sum(up(I,k) for k in range(1,65))-ln(129,2)<ln(97,20),'large-frame Euler')
         # Negative control: reject impossible large frame F=10^30 at n=13.
-        reject(cover,(13,Q(10**30),Q(1),Q(37)))
+        expect_error("large radius", cover,(13,Q(10**30),Q(1),Q(37)))
         return sum(cover(par) for par in targets)
 
 
@@ -942,7 +989,7 @@ def verify_master_assembly():
         need(frame((3,1))==Q(16,27) and frame((2,1,1))==Q(4,9),'point frame')
         need(frame((12,1))==Q(48173125,20736),'12,1 frame regression')
         need(Q(factorial(12)**2,12**2*12**12)==Q(3705625,20736)>178,'rank-two witness')
-        reject(need,frame((12,1))<=1,'unit frame fails at (12,1)')
+        expect_error("unit frame fails at (12,1)", need,frame((12,1))<=1,'unit frame fails at (12,1)')
         j_pair={13:37,14:47,15:60,16:76,17:96,18:120,19:152}
         counts=[]
         split=0
@@ -1311,11 +1358,11 @@ def verify_master_assembly():
 
 
     for s in ("assert 1", "v=1/2", "v=0.5", "v=1j", "exec(\"x\")", "import os"):
-        expect_error(syntax_audit, s)
-    reject(need, 3*min(Q(1, 2), Q(1, 2))**2 + Q(1, 2)**2 + Q(1, 100) <= 1, "fourth line")
-    reject(need, span([3, 5]) == {0, 3, 5}, "not closed")
-    reject(need, sign((1, 0)) == 1, "wrong twist")
-    reject(ln, 0)
+        expect_error("import" if s == "import os" else "AST", syntax_audit, s)
+    expect_error("fourth line", need, 3*min(Q(1, 2), Q(1, 2))**2 + Q(1, 2)**2 + Q(1, 100) <= 1, "fourth line")
+    expect_error("not closed", need, span([3, 5]) == {0, 3, 5}, "not closed")
+    expect_error("wrong twist", need, sign((1, 0)) == 1, "wrong twist")
+    expect_error("log domain", ln, 0)
     cells = table()
     edges = check_edges(dual_grid(cells))
     r3 = radial_rows(cells, 3)
@@ -1855,7 +1902,7 @@ def verify_alternating_quartic():
     L2=series(2,1)
     TABLE=tuple(series(i,512) for i in range(512,1024))
     def logs(n,d=U):
-        require(n>0 and d>0,n,d)
+        require(n>0 and d>0,'log domain',n,d)
         if n<d:
             a,b=logs(d,n)
             return -b,-a
@@ -2138,11 +2185,11 @@ def verify_alternating_quartic():
         return [[c[i][j] for j in S] for i in S]
     def psd(c):
         n=len(c)
-        require(all(c[i][j]==bar(c[j][i]) for i in range(n) for j in range(n)))
+        require(all(c[i][j]==bar(c[j][i]) for i in range(n) for j in range(n)), "non-Hermitian")
         for k in range(1,n+1):
             for S in combinations(range(n),k):
                 v=per(minor(c,S),True)
-                require(v[1]==0 and v[0]>=0,S,v)
+                require(v[1]==0 and v[0]>=0,"indefinite input",S,v)
 
 
     orders=[(0,1,2,3),(0,2,3,1),(0,3,1,2)]
@@ -2189,6 +2236,45 @@ def verify_alternating_quartic():
         require(min(K)>=85*U//100 and max(K[:LENGTH])<60*U,'schedule')
         require(60*Q(1,U)*Q(1,RAT-1)+Q(1,U)<Q(3,10**8),'rounded schedule')
         require(POWER[-1]>0 and (UPPER[-1]-POWER[-1])*10**7<POWER[-1],'powers')
+
+    def scaled_arrays():
+        # Before the last floor, these are 1000 U times the continued
+        # schedule. Check monotonicity after division by tau**(2*j).
+        pre = [max(850*U, min(535*POWER[2*j+1], 2840*U),
+                   470*POWER[2*j+1]) for j in range(len(K))]
+        require([x//1000 for x in pre] == K, "last floors")
+        require(all(b*1000**2 <= a*1003**2 for a,b in zip(pre,pre[1:])),
+                "scaled schedule")
+        require(UPPER[2*(WIDTH-1)] < 17*U, "weak amplification")
+        eps = Q(4,10**10)
+        require(Q(1,U*(RAT-1))+Q(100,85*U) < eps and
+                (1-eps)*RAT**4 > 1, "relative rounding")
+        for j,k in enumerate(K):
+            t = RAT**(2*j+1)
+            ideal = max(Q(85,100), min(Q(535,1000)*t,Q(284,100)),Q(47,100)*t)
+            require((1-eps)*ideal <= Q(k,U) <= ideal, "ideal comparison",j)
+        # Independent prefix/suffix minima on the directed integer bounds.
+        # At n+m >= LENGTH, K[n+m] is still a lower bound for the true tail.
+        nw = ns = 0
+        for n in range(LENGTH):
+            best = None
+            common = BETA*47*POWER[2*n+1]//(100*U)-30000
+            for h in range(WIDTH):
+                x = BETA*K[n+h]//UPPER[2*h]
+                best = x if best is None else min(best,x)
+                trial = BETA*(K[n+h]-30000)//UPPER[2*h]
+                require(best >= max(trial,common), "weak prefix",n,h)
+                nw += 1
+            best = None
+            for l in range(min(n,WIDTH-1),-1,-1):
+                c = (826*U//1000)*POWER[6*l]
+                x = c*K[n-l]//(U*U)
+                best = x if best is None else min(best,x)
+                trial = c*(K[n-l]-30000)//(U*U)
+                require(best >= trial, "strong suffix",n,l)
+                ns += 1
+        require((nw,ns)==(368950,258735), "scaled coverage")
+        print("scaled comparisons (weak, strong)",nw,ns,flush=True)
 
     def weight(val,w):
         return val*(w[0] if val>=0 else w[1])//U
@@ -2352,10 +2438,8 @@ def verify_alternating_quartic():
         return cells,worst,d0
 
     def layer_range(rows,l,h):
-        # All m in [l,h]. On the weak side the argument is nonincreasing,
-        # on the strong side nondecreasing once the neighbor is present.
-        # K is rounded down. A downward shift of 3*10**(-8) of K bounds all
-        # effects of rounding uniformly (also for arbitrary shifts).
+        # The endpoint trials below are covered for every m in [l,h]
+        # by scaled_arrays(), including the last multiplication floors.
         weak=strong=dstrong=0
         tx=UPPER[2*h]
         ty=POWER[6*l]
@@ -2383,11 +2467,12 @@ def verify_alternating_quartic():
                 all(0<b-a<=(400 if b<=9000 else 250) for a,b in zip(nodes,nodes[1:])),
                 'shape grid')
         audit_schedule()
+        scaled_arrays()
         losses()
         lines()
         data=[alpha_model(n*U//10000) for n in nodes]
         tops=[top(v) for v in data]
-        print('plateau intervals',sum(a for a,b,c in tops),'least slope',min(c for a,b,c in tops),flush=True)
+        print('plateau intervals',sum(a for a,b,c in tops),'minimum common-signal derivative d0 (1e-12)',min(c for a,b,c in tops),flush=True)
         worst=U
         stack=[(0,WIDTH-1)]
         count=0
@@ -2430,21 +2515,17 @@ def verify_alternating_quartic():
         count = 0
         def reject_fn(name, fn, *args):
             nonlocal count
-            try:
-                fn(*args)
-            except RuntimeError:
-                count += 1
-                return
-            raise RuntimeError("escaped negative control", name)
+            expect_error(name, fn, *args)
+            count += 1
         def false_claim(name, claim):
             reject_fn(name, require, claim, name)
         reject_fn("indefinite input", psd, [[ONE, (2, 0)], [(2, 0), ONE]])
         reject_fn("non-Hermitian", psd, [[ONE, ONE], [O, ONE]])
-        reject_fn("skip a shape cell", check_layers, NODES[:1] + NODES[2:])
-        reject_fn("omit the shape breakpoint", check_layers, NODES[:3] + NODES[4:])
-        reject_fn("wrong polynomial sign", positive, [1, -2], Q(0), Q(1))
-        reject_fn("invalid spectral log input", logs, 0)
-        reject_fn("variance below cutoff", model, U // 10, U, U)
+        reject_fn("shape grid", check_layers, NODES[:1] + NODES[2:])
+        reject_fn("shape grid", check_layers, NODES[:3] + NODES[4:])
+        reject_fn("polynomial", positive, [1, -2], Q(0), Q(1))
+        reject_fn("log domain", logs, 0)
+        reject_fn("variance floor", model, U // 10, U, U)
         w = [O, ONE, (0, 1), (-1, -1)]
         tetra = [[add(ONE, emul((2, 0), emul(eisenstein_conj(i), j))) for j in w] for i in w]
         val = eisenstein_sums(tetra)
