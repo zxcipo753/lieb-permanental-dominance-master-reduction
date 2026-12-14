@@ -1,0 +1,60 @@
+{
+  "title": "Reducing Lieb's permanental dominance conjecture to signed block permanents of orders two, three and four",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-15",
+  "publisher": "Zenodo",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "Lieb's permanental dominance conjecture for all finite permutation groups and all irreducible characters is equivalent to the equal-block restriction of Marcus's block-permanent conjecture, per([per(A_ij)]) <= per(A), for complex Hermitian positive semidefinite matrices with blocks of order two, three or four and at least eight blocks in each direction. The reduction uses a fifth-norm bound for even and odd permutation sums on five letters with a scalar maximum off the diagonal, an alternating quartic comparison for both nontrivial characters of the quotient by the Klein four group, an unsigned comparison for the stabilizer of a partition into two pairs, and a large-frame packet comparison closing all nonscalar transpose pairs in degrees thirteen through nineteen. These packet inequalities hold uniformly for every packet count and every rank. The proof also includes Chollet's square inequality, determinant modulus dominance for all block sizes at least two, and an analysis of correlated actions on multiple orbits. A character twist preserves the phases in the final passage to a permutation image of smaller degree.",
+  "keywords": [
+    "Lieb's permanental dominance conjecture",
+    "permanental dominance",
+    "positive semidefinite matrices",
+    "generalized matrix functions",
+    "permutation groups",
+    "symmetric tensors",
+    "entropy"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25071888",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25079105",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25087062",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25080256",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25112483",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}
