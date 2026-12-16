@@ -1,0 +1,20 @@
+module
+
+public import LiebMasterReductionLean.ChartL0
+
+@[expose] public section
+noncomputable section
+namespace Lieb.Fixed.Charts
+
+theorem chartL : Box.covered ⟨800000000000,825000000000,0,350000000000,0,3000000000000⟩ :=
+  (Box.divide (b:=⟨800000000000,825000000000,0,350000000000,0,3000000000000⟩) .r 1500000000000
+    (Box.divide (b:=⟨800000000000,825000000000,0,350000000000,0,1500000000000⟩) .r 750000000000
+    (Box.divide (b:=⟨800000000000,825000000000,0,350000000000,0,750000000000⟩) .d 175000000000
+    (Box.divide (b:=⟨800000000000,825000000000,0,175000000000,0,750000000000⟩) .r 375000000000
+    rowL000
+    rowL001)
+    rowL002)
+    rowL003)
+    rowL004)
+
+end Lieb.Fixed.Charts

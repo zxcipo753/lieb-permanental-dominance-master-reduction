@@ -1,0 +1,9 @@
+module
+public import LiebMasterReductionLean.JointComparisons
+
+#print axioms Lieb.Reduction.BaseCost.separator
+#print axioms Lieb.Reduction.expensive_of_excess
+#print axioms Lieb.Reduction.weighted_absolute
+#print axioms Lieb.Reduction.Witness.joint
+#print axioms Lieb.Reduction.residual_iff_joint
+#print axioms Lieb.Reduction.master_iff_joint

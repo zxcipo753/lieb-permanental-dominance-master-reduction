@@ -1,0 +1,21 @@
+{'meta': {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '8ace68f13a4e75a6379035dc8cb6366221ca8c1d', 'version': '4.37.0'}}}
+Exported declarations 95781 Counter({'thm': 72591, 'def': 18803, 'ctors': 1580, 'recs': 1398, 'types': 1396, 'opaque': 6, 'quot': 4, 'axiom': 3})
+Missing roots 0 []
+Missing audit targets 0 []
+All 18174 selected declarations and all 3843 audit targets present.
+Exported theorem 'Lieb.master_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.term_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.fifth_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.pair_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.line_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.immanant_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.allowance_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.quintic_fifth_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.alternating_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.unsigned_two_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.nested_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.Reduction.master_iff_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.Reduction.joint_iff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exported theorem 'Lieb.Reduction.master_iff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Coverage verified.

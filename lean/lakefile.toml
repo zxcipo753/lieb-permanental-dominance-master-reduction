@@ -1,0 +1,19 @@
+name = "LiebMasterReductionLean"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LiebMasterReductionLean"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "LiebMasterReductionLean"
+
+[[lean_lib]]
+name = "Audit"

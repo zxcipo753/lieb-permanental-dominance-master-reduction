@@ -1,0 +1,34 @@
+module
+public import LiebMasterReductionLean.PairPartner
+public import LiebMasterReductionLean.AllBlocks
+open Equiv MulAction
+open scoped Classical
+#synth Fintype ℤˣ
+#check Fintype.card_units_int
+#check MulAction.compHom
+#check MulAut.conjNormal
+#check MulAction.ofPermHom
+#check MulAction.compHom_smul_def
+#check IsPGroup.card_modEq_card_fixedPoints
+#check Sylow.card_dvd_index
+#check Sylow.card_sylow_modEq_one
+#check card_sylow_modEq_one
+#check Nat.card_eq_one_iff_unique
+#check Subgroup.card_ker_mul_card_range
+#check Subgroup.card_ker_mul_card_of_surjective
+#check MonoidHom.ker_eq_bot_iff
+#check Nat.card_fun
+#check Subgroup.card_mul_index
+#check Subgroup.index_eq_card
+#check Subgroup.index_dvd_card
+#check Equiv.Perm.isCycle_of_prime_order
+#check MulAction.mem_fixedPoints_iff
+#check Finset.card_congr
+#check Nat.card_congr
+#check Subgroup.index_eq_two_iff
+#check Subgroup.eq_of_le_of_card_ge
+#check Subgroup.eq_of_le_of_card_ge'
+#check Nat.card_zpowers
+#check Equiv.Perm.IsCycle.exists_pow_eq
+#check Nat.card_fixedPoints
+#check IsPGroup.of_card

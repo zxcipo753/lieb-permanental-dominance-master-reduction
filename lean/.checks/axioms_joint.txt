@@ -1,0 +1,6 @@
+'Lieb.Reduction.BaseCost.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lieb.Reduction.expensive_of_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lieb.Reduction.weighted_absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lieb.Reduction.Witness.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lieb.Reduction.residual_iff_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lieb.Reduction.master_iff_joint' depends on axioms: [propext, Classical.choice, Quot.sound]

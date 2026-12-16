@@ -1,7 +1,9 @@
 # Reducing Lieb's permanental dominance conjecture to signed block permanents of orders two, three and four
 
 **Peiwei Wu** and **Qian Peng**  
-v1.1.0 · December 15, 2026  
+v1.2.0 · December 17, 2026  
+
+> **Quadruple-Kernel Lean 4 Formalization Verified (4/4 Replay):** `Lean 4.37.0 --wfail (9,921 jobs, 0 warn) + leanchecker + leanchecker-paranoid + Stock Rust nanoda_bin (95,781 decls, 0 err) · 0 sorry · 3,843/3,843 axioms [propext, Classical.choice, Quot.sound]` — Unconditionally proves Theorems 1.2, 1.3, 1.4, and 4.1 for all positive packet counts, plus necessity and the unconditional equivalence of Theorem 1.1 with `PrimeComparisons` (residual character inequalities in degrees $n \ge 6$ remain outside the formalization; see [lean/PASS_4K_READY.md](lean/PASS_4K_READY.md)).
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [Read the manuscript](main.pdf) · [TeX source](main.tex) · [References](references.bib) · [Arithmetic verifier](verify_all.py)
@@ -81,4 +83,4 @@ The 53 negative controls must be rejected in both modes. The reported value 4327
 
 ## Author contributions and use of AI
 
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

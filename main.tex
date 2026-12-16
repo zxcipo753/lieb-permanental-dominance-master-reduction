@@ -39,7 +39,7 @@
   \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}}
 \title{Reducing Lieb's permanental dominance conjecture\\ to signed block permanents of orders two, three and four}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{December 15, 2026}
+\date{December 17, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -2808,9 +2808,22 @@ Only three letters move, so repeated branching computes the character. On the al
 
 The reported ordinary and optimized runs agree byte for byte (53 negative controls in total). Their four syntax counts are zero for assertions, true division, inexact numeric literals and calls on the program's exclusion list. The finite proof obligations certified here include the principal radius table \eqref{rcoerce}, the outward-rounded edge cover \eqref{r6}, the row-comparison box covers \eqref{r11} and \eqref{r13}, the coset word budgets (\(18,144\)), the partition frames and the \(14\)-curve large-frame interval cover of Proposition~\ref{prop:largeframe}, the six degree-seven quintic panels and scalar inequalities of Section~\ref{sec5}, the polynomial, time-cell, spectral-box, plateau and level-range covers (including \(368{,}950\) weak and \(258{,}735\) strong scaled comparisons) of Section~\ref{secA}, and the \(48{,}434\)-box cover of Section~\ref{secD}.
 
-For Appendix~\ref{largeproof} the program checks the edge coefficients after averaging and expands both simplex moment numerators coefficient by coefficient in degrees 13--19. It checks the two vanishing gain terms at their respective endpoints for \(2\le k\le210\). Orientation counts on up to three disjoint edges and spherical tails for scalar covariances are regression tests. The projection inequality, independence for arbitrary matchings, conditional tail argument and group induction are proved in the text. The program does not recheck the external inputs or their catalogues. There is no proof-assistant verification of the reduction in this paper.
+For Appendix~\ref{largeproof} the program checks the edge coefficients after averaging and expands both simplex moment numerators coefficient by coefficient in degrees 13--19. It checks the two vanishing gain terms at their respective endpoints for \(2\le k\le210\). Orientation counts on up to three disjoint edges and spherical tails for scalar covariances are regression tests. The projection inequality, independence for arbitrary matchings, conditional tail argument and group induction are proved in the text. The program does not recheck the external inputs or their catalogues. 
+\paragraph{Formal verification in Lean 4.}
+The companion formalization proves Theorems~\ref{thm:five}--\ref{thm:pairs}
+and both alternatives of Theorem~\ref{thm:cuts} under their stated
+hypotheses for every positive number of packets. For
+Theorem~\ref{thm:master}, it proves that \eqref{lieb} in all degrees
+implies \eqref{signed} for \(a\in\{2,3,4\}\) and \(b\ge8\).
+It also proves that Theorem~\ref{thm:master} is equivalent to a family of residual
+character inequalities in degrees \(n\ge6\), subject to \eqref{signed},
+the induction hypotheses and restrictions on the action, representation
+and Gram matrix. These residual inequalities remain unproved in the
+formalization. The proof of the converse in Section~\ref{assembly}
+uses the classification results, catalogue assumptions and external
+comparisons described in Section~\ref{inputs} and Appendix~\ref{inputdetail}.
 \section*{Author contributions and use of AI}
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begingroup
 \small\raggedright

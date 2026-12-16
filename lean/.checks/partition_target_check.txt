@@ -1,0 +1,9 @@
+module
+public import LiebMasterReductionLean.PartitionCases
+
+#print axioms Lieb.Reduction.SixPairCover.partition
+#print axioms Lieb.Reduction.BasePartition.average
+#print axioms Lieb.Reduction.BasePartition.absolute
+#print axioms Lieb.Reduction.gap_of_failure
+#print axioms Lieb.Reduction.small_pair_comparison
+#print axioms Lieb.Reduction.residual_iff_partitions
